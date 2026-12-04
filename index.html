@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misi Detektif Sejarah — SKI Kelas IV MI</title>
+  <style>
+    :root {
+      --bg-top: #fdf6e7;
+      --bg-bottom: #f2f8f4;
+      --surface: #ffffff;
+      --surface-soft: #faf7ef;
+      --emerald: #0f6b4e;
+      --emerald-dark: #094d38;
+      --emerald-light: #e3f4ed;
+      --gold: #d97706;
+      --gold-bright: #f59e0b;
+      --gold-soft: #fef3c7;
+      --sky: #0369a1;
+      --sky-soft: #e0f2fe;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --border: #e2d8c3;
+      --radius: 18px;
+      --shadow: 0 12px 30px rgba(15, 107, 78, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    .shell {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--emerald-dark);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .pill-btn:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+
+    /* Card & Hero */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0b533c 0%, #0f6b4e 58%, #b45309 125%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .hero h1 {
+      margin: 8px 0 6px;
+      font-size: 1.7rem;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0;
+      opacity: 0.94;
+      max-width: 680px;
+    }
+
+    /* Inputs & Avatars */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 620px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.96rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--emerald);
+    }
+
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .avatar-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .avatar-card {
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    }
+
+    .avatar-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--emerald);
+    }
+
+    .avatar-card.selected {
+      border-color: var(--emerald);
+      background: var(--emerald-light);
+      box-shadow: 0 0 0 3px rgba(15, 107, 78, 0.14);
+    }
+
+    .avatar-emoji {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .avatar-name {
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: block;
+    }
+
+    .avatar-role {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s, opacity 0.15s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--emerald-dark);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #ffffff;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: #b45309;
+    }
+
+    .btn-soft {
+      background: var(--emerald-light);
+      color: var(--emerald-dark);
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      background: #cdece0;
+    }
+
+    /* HUD */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 2fr;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .hud-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .lantern-box {
+      background: linear-gradient(135deg, #fef9ee 0%, #eaf6f1 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lantern-svg-wrap {
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--emerald-dark);
+      margin-top: 2px;
+    }
+
+    /* Stages Map */
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .stages-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stage-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .stage-card.unlocked:hover {
+      transform: translateY(-2px);
+      border-color: var(--emerald);
+    }
+
+    .stage-card.completed {
+      border-color: var(--success);
+      background: #f5fdf7;
+    }
+
+    .stage-card.locked {
+      opacity: 0.62;
+      background: #f9fafb;
+    }
+
+    .stage-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #92400e;
+    }
+
+    .stage-card.completed .stage-badge {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .stage-card.locked .stage-badge {
+      background: #e5e7eb;
+      color: #4b5563;
+    }
+
+    /* Play Screen */
+    .play-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      height: 12px;
+      background: var(--emerald-light);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--emerald) 0%, var(--gold-bright) 100%);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .powerups-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .powerup-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .powerup-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .powerup-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .hint-box {
+      background: var(--sky-soft);
+      border-left: 4px solid var(--sky);
+      color: #0c4a6e;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .question-text {
+      font-size: 1.14rem;
+      font-weight: 700;
+      margin: 6px 0 16px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.97rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--emerald);
+      background: var(--surface-soft);
+    }
+
+    .option-btn.eliminated {
+      opacity: 0.28;
+      text-decoration: line-through;
+      pointer-events: none;
+    }
+
+    .option-btn.is-correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      font-weight: 700;
+    }
+
+    .option-btn.is-wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--emerald-light);
+      color: var(--emerald-dark);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Matching Board (Babak 2) */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .match-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .match-col-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.4px;
+    }
+
+    .match-card {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 13px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.93rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .match-card:hover:not(:disabled) {
+      border-color: var(--emerald);
+      background: var(--surface-soft);
+    }
+
+    .match-card.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .match-card.matched {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+      cursor: default;
+    }
+
+    .match-card.wrong-flash {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    /* Fill Input (Babak 4) */
+    .fill-wrap {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .fill-wrap input {
+      flex: 1;
+      min-width: 230px;
+    }
+
+    .feedback-panel {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      animation: popIn 0.2s ease;
+    }
+
+    .feedback-panel.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+    }
+
+    .feedback-panel.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Badges & Tables */
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: var(--muted);
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    .badge-chip.earned {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #92400e;
+    }
+
+    .certificate-box {
+      border: 3px double var(--emerald);
+      background: linear-gradient(135deg, #ffffff 0%, #f4fbf7 100%);
+      border-radius: 18px;
+      padding: 26px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .certificate-score {
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--emerald-dark);
+      margin: 6px 0;
+      line-height: 1.1;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .review-item.correct {
+      border-left: 5px solid var(--success);
+      background: #fbfffd;
+    }
+
+    .review-item.wrong {
+      border-left: 5px solid var(--danger);
+      background: #fffafa;
+    }
+
+    table.lb-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+
+    table.lb-table th,
+    table.lb-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    table.lb-table th {
+      background: var(--surface-soft);
+      color: var(--emerald-dark);
+    }
+
+    /* Study Guide Accordion */
+    .study-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 660px) {
+      .study-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .study-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .study-card h4 {
+      margin: 0 0 6px;
+      color: var(--emerald-dark);
+    }
+
+    .study-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.9rem;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    @media print {
+      .topbar,
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .card {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="brand-pill">🔎 Misi Detektif Sejarah • SKI Kelas IV MI</div>
+      <div class="topbar-actions">
+        <button id="btn-sound" class="pill-btn" type="button">🔊 Suara: Aktif</button>
+        <button id="btn-open-study" class="pill-btn" type="button">📖 Buku Saku PPT</button>
+        <button id="btn-open-lb" class="pill-btn" type="button">🏆 Papan Peringkat</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 1: Welcome -->
+    <section id="screen-welcome">
+      <div class="hero">
+        <span class="hero-tag">GAMIFIKASI SKI KELAS IV MI • SESUAI MATERI PPT</span>
+        <h1>Ketabahan Nabi Muhammad Saw. dan Para Sahabat dalam Berdakwah</h1>
+        <p>
+          Jadilah Detektif Sejarah! Pecahkan 4 Babak Petualangan: pahami awal dakwah, cocokkan ketabahan para sahabat, jawab ujian keteladanan, dan selesaikan 4 Misi Detektif Sejarah.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top: 0;">1. Identitas Detektif Sejarah</h2>
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="input-name">Nama Lengkap</label>
+            <input type="text" id="input-name" placeholder="Contoh: Ahmad Fauzan" />
+          </div>
+          <div>
+            <label class="field-label" for="input-class">Kelas / Madrasah</label>
+            <input type="text" id="input-class" placeholder="Contoh: IV-A / MI Al-Hidayah" />
+          </div>
+        </div>
+
+        <label class="field-label">2. Pilih Karakter Detektif</label>
+        <div id="avatar-grid" class="avatar-grid"></div>
+        <div id="welcome-error" class="error-msg hidden">Mohon isi nama lengkap terlebih dahulu sebelum memulai misi.</div>
+
+        <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <button id="btn-start" class="btn btn-primary" type="button">🚀 Mulai Misi Detektif</button>
+          <button id="btn-welcome-study" class="btn btn-soft" type="button">📖 Baca Ringkasan PPT Dulu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: Map & HUD -->
+    <section id="screen-map" class="hidden">
+      <div class="card">
+        <div class="hud-grid">
+          <div class="lantern-box">
+            <div id="lantern-svg-wrap" class="lantern-svg-wrap"></div>
+            <div>
+              <div id="hud-player" style="font-weight: 800; font-size: 1rem;"></div>
+              <div id="hud-rank" style="font-size: 0.86rem; font-weight: 700; color: var(--emerald-dark);"></div>
+              <div id="hud-progress-label" style="font-size: 0.8rem; color: var(--muted);"></div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">Poin Hikmah</div>
+              <div id="hud-xp" class="stat-value">0 XP</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Kesabaran</div>
+              <div id="hud-hearts" class="stat-value">❤️❤️❤️❤️❤️</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Combo</div>
+              <div id="hud-streak" class="stat-value">0x 🔥</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Lencana</div>
+              <div id="hud-badges-count" class="stat-value">0 / 5</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size: 0.84rem; font-weight: 700; color: var(--muted);">Lencana Keteladanan:</div>
+          <div id="badges-row" class="badges-row"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+          <div>
+            <h2 style="margin: 0;">Peta Misi Sejarah Islam</h2>
+            <p style="margin: 2px 0 0; color: var(--muted); font-size: 0.9rem;">
+              Selesaikan Babak 1 hingga Babak 4 secara berurutan untuk menyalakan seluruh Lentera Hikmah.
+            </p>
+          </div>
+          <button id="btn-show-cert" class="btn btn-gold hidden" type="button">🎓 Lihat Sertifikat Akhir</button>
+        </div>
+        <div id="stages-grid" class="stages-grid"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: Play Screen -->
+    <section id="screen-play" class="hidden">
+      <div class="card">
+        <div class="play-top">
+          <div>
+            <span id="play-stage-badge" class="stage-badge"></span>
+            <span id="play-counter" style="font-size: 0.88rem; color: var(--muted); font-weight: 600; margin-left: 8px;"></span>
+          </div>
+          <div style="display: flex; gap: 12px; align-items: center; font-weight: 700; font-size: 0.92rem;">
+            <span id="play-hearts">❤️❤️❤️❤️❤️</span>
+            <span id="play-xp" style="color: var(--emerald-dark);">0 XP</span>
+            <span id="play-streak" style="color: var(--gold);">0x 🔥</span>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="play-progress" class="progress-fill"></div>
+        </div>
+
+        <div id="powerups-bar" class="powerups-bar">
+          <button id="pu-fifty" class="powerup-btn" type="button">🔍 50:50 (<span id="pu-fifty-count">2</span>)</button>
+          <button id="pu-hint" class="powerup-btn" type="button">📜 Gulungan Petunjuk (<span id="pu-hint-count">2</span>)</button>
+          <button id="pu-heal" class="powerup-btn" type="button">💧 Air Kesabaran +1 (<span id="pu-heal-count">1</span>)</button>
+        </div>
+
+        <div id="play-hint-box" class="hint-box hidden"></div>
+
+        <!-- Question Mode: MCQ & Fill -->
+        <div id="standard-question-area">
+          <div id="play-question" class="question-text"></div>
+          <div id="play-options" class="options-list"></div>
+          <div id="play-fill-area" class="hidden">
+            <div class="fill-wrap">
+              <input type="text" id="play-fill-input" placeholder="Ketik jawaban detektifmu di sini..." />
+              <button id="btn-submit-fill" class="btn btn-primary" type="button">Periksa Jawaban</button>
+            </div>
+            <div id="play-fill-error" class="error-msg hidden">Tuliskan jawabanmu terlebih dahulu.</div>
+          </div>
+        </div>
+
+        <!-- Matching Mode (Babak 2) -->
+        <div id="matching-area" class="hidden">
+          <div class="question-text" style="margin-bottom: 6px;">
+            Cocokkan Nama Sahabat (kiri) dengan Bentuk Ketabahan/Dukungannya (kanan) sesuai materi PPT!
+          </div>
+          <div id="match-status" style="font-size: 0.9rem; color: var(--muted); margin-bottom: 10px;">
+            Klik salah satu tokoh di kolom kiri, lalu klik pasangannya di kolom kanan.
+          </div>
+          <div class="match-grid">
+            <div class="match-col">
+              <div class="match-col-title">Nama Sahabat</div>
+              <div id="match-left-list" class="match-col"></div>
+            </div>
+            <div class="match-col">
+              <div class="match-col-title">Ketabahan &amp; Peran Dakwah</div>
+              <div id="match-right-list" class="match-col"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="play-feedback" class="feedback-panel hidden">
+          <div id="feedback-title" style="font-weight: 800; font-size: 1rem; margin-bottom: 4px;"></div>
+          <div id="feedback-text" style="font-size: 0.93rem;"></div>
+          <div style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <span id="feedback-xp" style="font-weight: 700; font-size: 0.88rem;"></span>
+            <button id="btn-next-step" class="btn btn-primary" type="button">Lanjut ➡️</button>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <button id="btn-back-map" class="btn btn-soft" type="button">🗺️ Kembali ke Peta</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: Certificate & Review -->
+    <section id="screen-result" class="hidden">
+      <div class="card">
+        <div class="certificate-box">
+          <div style="font-size: 0.85rem; font-weight: 800; letter-spacing: 1px; color: var(--emerald);">
+            SERTIFIKAT DETEKTIF SEJARAH ISLAM (SKI KELAS IV MI)
+          </div>
+          <h2 id="cert-name" style="margin: 8px 0 4px;"></h2>
+          <div id="cert-role" style="color: var(--muted); font-size: 0.94rem;"></div>
+          <div id="cert-score" class="certificate-score">0</div>
+          <div id="cert-stats" style="font-weight: 600; margin-bottom: 12px;"></div>
+          <div id="cert-badges" class="badges-row" style="justify-content: center;"></div>
+        </div>
+
+        <div class="no-print" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
+          <button id="btn-replay-all" class="btn btn-primary" type="button">🔄 Main Ulang dari Awal</button>
+          <button id="btn-result-map" class="btn btn-soft" type="button">🗺️ Kembali ke Peta</button>
+          <button id="btn-print" class="btn btn-gold" type="button">🖨️ Cetak Sertifikat &amp; Pembahasan</button>
+        </div>
+
+        <h3 style="margin-top: 0;">Rekap &amp; Pembahasan Misi</h3>
+        <div id="result-review-list"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: Study Guide (Buku Saku PPT) -->
+    <section id="screen-study" class="hidden">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <h2 style="margin: 0;">📖 Buku Saku Materi PPT: Ketabahan Dakwah</h2>
+          <button id="btn-close-study" class="btn btn-primary" type="button">Tutup Buku Saku</button>
+        </div>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-top: 6px;">
+          Ringkasan lengkap sesuai salindia pembelajaran SKI Kelas IV MI.
+        </p>
+
+        <div class="study-grid">
+          <div class="study-card">
+            <h4>1. Pengertian &amp; Awal Dakwah</h4>
+            <ul>
+              <li><strong>Dakwah:</strong> Mengajak orang lain berbuat baik dan mengikuti ajaran Allah Swt. (contoh: mengajak shalat, berkata jujur, saling membantu).</li>
+              <li><strong>Masa Awal:</strong> Dimulai dari keluarga dan orang-orang terdekat; awalnya belum banyak yang menerima dan sebagian kaum Quraisy menolak.</li>
+            </ul>
+          </div>
+
+          <div class="study-card">
+            <h4>2. Sembunyi-sembunyi vs Terang-terangan</h4>
+            <ul>
+              <li><strong>Sembunyi-sembunyi:</strong> Diam-diam kepada keluarga &amp; sahabat dekat. Pembinaan berlangsung di <strong>Rumah Arqam bin Abil Arqam</strong>. Pemeluk awal disebut <strong>Assabiqunal Awwalun</strong>.</li>
+              <li><strong>Terang-terangan:</strong> Terbuka kepada masyarakat luas; penentangan kaum Quraisy semakin terlihat.</li>
+            </ul>
+          </div>
+
+          <div class="study-card">
+            <h4>3. Ketabahan Para Sahabat</h4>
+            <ul>
+              <li><strong>Khadijah binti Khuwailid:</strong> Mendukung dengan harta, jiwa, dan raganya.</li>
+              <li><strong>Abu Bakar Ash-Shiddiq:</strong> Mendukung dakwah Nabi dan mengajak masyarakat masuk Islam.</li>
+              <li><strong>Keluarga Sumayyah:</strong> Mempertahankan keimanan meski mendapat tekanan.</li>
+              <li><strong>Arqam bin Abil Arqam:</strong> Rumahnya menjadi tempat dakwah sembunyi-sembunyi.</li>
+              <li><strong>Bilal bin Rabbah:</strong> Tetap teguh mempertahankan keimanannya.</li>
+            </ul>
+          </div>
+
+          <div class="study-card">
+            <h4>4. Tantangan &amp; Nilai Keteladanan</h4>
+            <ul>
+              <li><strong>Tantangan Nabi:</strong> Penolakan, ancaman, dan gangguan dari kaum Quraisy.</li>
+              <li><strong>Nilai Keteladanan:</strong> Sabar saat menghadapi kesulitan, tidak mudah menyerah, teguh mempertahankan kebenaran, saling membantu dalam kebaikan, dan bertawakal kepada Allah Swt.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: Leaderboard -->
+    <section id="screen-leaderboard" class="hidden">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <h2 style="margin: 0;">🏆 Papan Peringkat Detektif Sejarah</h2>
+          <div style="display: flex; gap: 8px;">
+            <button id="btn-clear-lb" class="pill-btn" type="button">🗑️ Reset</button>
+            <button id="btn-close-lb" class="btn btn-primary" type="button">Tutup</button>
+          </div>
+        </div>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-top: 6px;">
+          Skor disimpan otomatis di browser perangkat ini setelah menyelesaikan seluruh babak.
+        </p>
+        <div id="leaderboard-body"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const AVATARS = [
+      { id: "perintis", emoji: "🕌", name: "Penjelajah Mekkah", role: "Pencari Jejak Awal" },
+      { id: "lentera", emoji: "🏮", name: "Penjaga Lentera", role: "Penelusur Hikmah" },
+      { id: "penulis", emoji: "📜", name: "Detektif Sejarah", role: "Pengumpul Fakta" },
+      { id: "bintang", emoji: "⭐", name: "Sahabat Teladan", role: "Pahlawan Kebaikan" }
+    ];
+
+    const MATCH_PAIRS = [
+      {
+        id: "m1",
+        sahabat: "Khadijah binti Khuwailid",
+        ketabahan: "Mendukung dakwah Nabi dengan harta, jiwa, dan raganya."
+      },
+      {
+        id: "m2",
+        sahabat: "Abu Bakar Ash-Shiddiq",
+        ketabahan: "Mendukung dakwah Nabi dan mengajak masyarakat mengikuti ajaran Islam."
+      },
+      {
+        id: "m3",
+        sahabat: "Keluarga Sumayyah",
+        ketabahan: "Tetap mempertahankan keimanan meskipun mendapat tekanan."
+      },
+      {
+        id: "m4",
+        sahabat: "Arqam bin Abil Arqam",
+        ketabahan: "Rumahnya digunakan sebagai tempat dakwah secara sembunyi-sembunyi."
+      },
+      {
+        id: "m5",
+        sahabat: "Bilal bin Rabbah",
+        ketabahan: "Tetap teguh mempertahankan keimanannya."
+      }
+    ];
+
+    const STAGES = [
+      {
+        id: 0,
+        title: "Babak 1: Cahaya Dakwah Awal",
+        subtitle: "Pahami arti dakwah, masa awal, dan dakwah sembunyi-sembunyi (5 Pilihan Ganda)",
+        icon: "🌙",
+        mode: "questions",
+        badgeId: "babak1",
+        questions: [
+          {
+            id: 1,
+            type: "mcq",
+            question: "Apa yang dimaksud dengan dakwah dalam ajaran Islam?",
+            options: [
+              "Berpergian jauh mencari ilmu pengetahuan",
+              "Mengajak orang lain untuk berbuat baik dan mengikuti ajaran Allah Swt.",
+              "Membangun rumah ibadah di tengah kota",
+              "Menghafalkan kisah-kisah umat terdahulu"
+            ],
+            answer: 1,
+            hint: "Dakwah berarti mengajak kepada kebaikan dan ketaatan kepada Allah Swt.",
+            explanation: "Dakwah adalah mengajak orang lain untuk berbuat baik dan mengikuti ajaran Allah Swt., misalnya mengajak shalat, jujur, dan saling membantu."
+          },
+          {
+            id: 2,
+            type: "mcq",
+            question: "Contoh perilaku dakwah sederhana yang dapat kita lakukan dalam kehidupan sehari-hari adalah ....",
+            options: [
+              "Mengejek teman yang terlambat datang",
+              "Menyimpan ilmu hanya untuk diri sendiri",
+              "Mengajak teman untuk shalat dan berbuat kebaikan",
+              "Menghindari teman saat kerja bakti"
+            ],
+            answer: 2,
+            hint: "Pilih perbuatan baik yang mengajak teman beribadah dan menolong sesama.",
+            explanation: "Mengajak teman shalat, berkata jujur, dan saling membantu merupakan contoh nyata dakwah dalam kehidupan sehari-hari."
+          },
+          {
+            id: 3,
+            type: "mcq",
+            question: "Ketika pertama kali menyampaikan ajaran Islam, Nabi Muhammad Saw. memulainya dari ....",
+            options: [
+              "Keluarga dan orang-orang terdekat",
+              "Penduduk di luar kota Makkah",
+              "Para raja dari negeri seberang",
+              "Seluruh masyarakat secara terbuka di pasar"
+            ],
+            answer: 0,
+            hint: "Dakwah awal dilakukan secara diam-diam kepada lingkaran terdekat beliau.",
+            explanation: "Pada masa awal, Nabi Muhammad Saw. menyampaikan dakwah dimulai dari keluarga, sahabat, dan orang-orang terdekat."
+          },
+          {
+            id: 4,
+            type: "mcq",
+            question: "Orang-orang pertama yang masuk Islam pada masa dakwah sembunyi-sembunyi dikenal dengan sebutan ....",
+            options: ["Anshar", "Muhajirin", "Khulafaur Rasyidin", "Assabiqunal Awwalun"],
+            answer: 3,
+            hint: "Sebutan ini berarti golongan orang-orang terdahulu/pertama yang beriman.",
+            explanation: "Assabiqunal Awwalun adalah sebutan bagi orang-orang pertama yang masuk Islam pada masa awal dakwah Nabi Muhammad Saw."
+          },
+          {
+            id: 5,
+            type: "mcq",
+            question: "Salah satu tempat pembinaan kaum muslimin pada masa dakwah secara sembunyi-sembunyi adalah ....",
+            options: [
+              "Masjid Nabawi",
+              "Rumah Arqam bin Abil Arqam",
+              "Bukit Uhud",
+              "Lembah Thaif"
+            ],
+            answer: 1,
+            hint: "Rumah ini milik salah seorang sahabat muda yang merelakan rumahnya untuk pembinaan Islam.",
+            explanation: "Rumah Arqam bin Abil Arqam menjadi tempat pembinaan kaum muslimin ketika dakwah masih dilakukan secara sembunyi-sembunyi."
+          }
+        ]
+      },
+      {
+        id: 1,
+        title: "Babak 2: Jejak Para Sahabat Tangguh",
+        subtitle: "Cocokkan 5 tokoh sahabat Nabi dengan bentuk ketabahan & perannya!",
+        icon: "🤝",
+        mode: "matching",
+        badgeId: "babak2",
+        questions: []
+      },
+      {
+        id: 2,
+        title: "Babak 3: Ujian Ketabahan & Keteladanan",
+        subtitle: "Bedakan dakwah terang-terangan, tantangan dakwah, & sikap teladan (5 Pilihan Ganda)",
+        icon: "🛡️",
+        mode: "questions",
+        badgeId: "babak3",
+        questions: [
+          {
+            id: 6,
+            type: "mcq",
+            question: "Apa perbedaan dakwah secara sembunyi-sembunyi dan terang-terangan?",
+            options: [
+              "Sembunyi-sembunyi tidak mengajarkan shalat, sedangkan terang-terangan mengajarkan shalat",
+              "Sembunyi-sembunyi ditujukan kepada keluarga/orang terdekat secara diam-diam, sedangkan terang-terangan disampaikan terbuka kepada masyarakat luas",
+              "Terang-terangan tidak mendapat penolakan sama sekali dari kaum Quraisy",
+              "Sembunyi-sembunyi dilakukan setelah hijrah ke Madinah"
+            ],
+            answer: 1,
+            hint: "Perhatikan siapa sasaran dakwah dan cara penyampaiannya (diam-diam vs terbuka).",
+            explanation: "Dakwah sembunyi-sembunyi dilakukan diam-diam kepada keluarga/sahabat dekat, sedangkan dakwah terang-terangan disampaikan secara terbuka kepada masyarakat luas."
+          },
+          {
+            id: 7,
+            type: "mcq",
+            question: "Bagaimana reaksi masyarakat Quraisy saat Nabi Muhammad Saw. berdakwah secara terang-terangan?",
+            options: [
+              "Semua penduduk langsung masuk Islam tanpa penolakan",
+              "Tidak ada seorang pun yang mau mendengarkan",
+              "Sebagian menerima ajaran Islam, sebagian lainnya menolak dan penentangan kaum Quraisy semakin terlihat",
+              "Kaum Quraisy menyerahkan kepemimpinan kota kepada Nabi"
+            ],
+            answer: 2,
+            hint: "Sebagian menyambut dengan iman, namun perlawanan penolak dakwah semakin nyata.",
+            explanation: "Saat dakwah terang-terangan, sebagian masyarakat menerima Islam, sedangkan sebagian lainnya menolak dan penentangan kaum Quraisy semakin terlihat."
+          },
+          {
+            id: 8,
+            type: "mcq",
+            question: "Meskipun menghadapi penolakan, ancaman, dan gangguan, sikap yang ditunjukkan Nabi Muhammad Saw. adalah ....",
+            options: [
+              "Berhenti berdakwah karena takut pada ancaman",
+              "Membalas gangguan kaum Quraisy dengan dendam",
+              "Bersabar, tidak mudah menyerah, dan tetap teguh menjalankan perintah Allah Swt.",
+              "Pindah meninggalkan ajaran Islam"
+            ],
+            answer: 2,
+            hint: "Ingat nilai utama yang dicontohkan Nabi Saw. dalam menghadapi tantangan dakwah.",
+            explanation: "Nabi Muhammad Saw. tetap berdakwah walau ditolak, bersabar menghadapi ancaman dan gangguan, tidak mudah menyerah, serta teguh menjalankan perintah Allah Swt."
+          },
+          {
+            id: 9,
+            type: "mcq",
+            question: "Saat mengalami kesulitan belajar di kelas, sikap yang meneladani perjuangan Nabi dan para sahabat adalah ....",
+            options: [
+              "Sabar, tidak mudah menyerah, dan terus berusaha sambil bertawakal kepada Allah Swt.",
+              "Menutup buku dan berhenti mencoba",
+              "Menyalahkan guru atau teman sebelah",
+              "Menyontek jawaban agar cepat selesai"
+            ],
+            answer: 0,
+            hint: "Hubungkan dengan pertanyaan apersepsi di awal PPT: apakah kita harus mudah menyerah?",
+            explanation: "Dalam menghadapi kesulitan, kita meneladani Nabi dan para sahabat dengan bersabar, tidak mudah menyerah, terus berusaha, dan bertawakal kepada Allah Swt."
+          },
+          {
+            id: 10,
+            type: "mcq",
+            question: "Berikut ini yang BUKAN termasuk nilai keteladanan dari kisah ketabahan Nabi dan para sahabat adalah ....",
+            options: [
+              "Teguh dalam mempertahankan kebenaran",
+              "Saling membantu dalam kebaikan",
+              "Bertawakal kepada Allah Swt.",
+              "Mudah berputus asa saat mendapat ujian"
+            ],
+            answer: 3,
+            hint: "Cari pernyataan yang bertentangan dengan sikap tabah dan sabar.",
+            explanation: "Nilai keteladanan yang diajarkan adalah sabar, tidak mudah menyerah, teguh mempertahankan kebenaran, saling membantu dalam kebaikan, dan bertawakal kepada Allah Swt."
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "Babak 4 (Final): Misi Detektif Sejarah",
+        subtitle: "Pecahkan 4 Misi Detektif (Siapa, Di mana, Apa, Bagaimana) langsung dari PPT!",
+        icon: "🔎",
+        mode: "questions",
+        badgeId: "babak4",
+        questions: [
+          {
+            id: 11,
+            type: "fill",
+            missionLabel: "Misi 1 — Siapa?",
+            question: "Siapa nama istri Nabi yang mendukung dakwah Nabi dengan harta, jiwa, dan raganya?",
+            accepted: ["khadijah", "khadijah binti khuwailid", "siti khadijah", "sayyidah khadijah"],
+            displayAnswer: "Khadijah binti Khuwailid",
+            hint: "Nama lengkapnya dimulai dengan 'Khadijah binti ...'",
+            explanation: "Khadijah binti Khuwailid adalah istri Nabi Muhammad Saw. yang mendukung dakwah beliau dengan harta, jiwa, dan raganya."
+          },
+          {
+            id: 12,
+            type: "fill",
+            missionLabel: "Misi 2 — Di mana?",
+            question: "Di mana kaum muslimin melakukan pembinaan pada masa dakwah sembunyi-sembunyi?",
+            accepted: [
+              "rumah arqam",
+              "rumah arqam bin abil arqam",
+              "darul arqam",
+              "arqam bin abil arqam",
+              "rumah sahabat arqam"
+            ],
+            displayAnswer: "Rumah Arqam bin Abil Arqam",
+            hint: "Sebuah rumah milik sahabat bernama Arqam (tuliskan: Rumah Arqam bin Abil Arqam).",
+            explanation: "Rumah Arqam bin Abil Arqam digunakan sebagai tempat pembinaan kaum muslimin saat dakwah secara sembunyi-sembunyi."
+          },
+          {
+            id: 13,
+            type: "fill",
+            missionLabel: "Misi 3 — Apa?",
+            question: "Apa sebutan bagi orang-orang yang pertama masuk Islam?",
+            accepted: ["assabiqunal awwalun", "as-sabiqunal awwalun", "sabiqunal awwalun", "assabiqunal awalun"],
+            displayAnswer: "Assabiqunal Awwalun",
+            hint: "Terdiri dari dua kata dalam bahasa Arab, diawali huruf 'As...'",
+            explanation: "Orang-orang pertama yang masuk Islam dikenal dengan sebutan Assabiqunal Awwalun."
+          },
+          {
+            id: 14,
+            type: "mcq",
+            missionLabel: "Misi 4 — Bagaimana?",
+            question: "Bagaimana contoh ketabahan salah satu sahabat Nabi Muhammad Saw. yang tepat sesuai materi?",
+            options: [
+              "Bilal bin Rabbah dan Keluarga Sumayyah tetap teguh mempertahankan keimanannya meskipun mendapat tekanan",
+              "Para sahabat memilih menyembunyikan keimanan dan tidak pernah membantu dakwah",
+              "Abu Bakar Ash-Shiddiq menolak mengajak masyarakat mengikuti ajaran Islam",
+              "Arqam bin Abil Arqam melarang kaum muslimin berkumpul di rumahnya"
+            ],
+            answer: 0,
+            hint: "Ingat keteguhan Bilal bin Rabbah dan Keluarga Sumayyah dalam mempertahankan keimanan.",
+            explanation: "Bilal bin Rabbah tetap teguh mempertahankan keimanannya, dan Keluarga Sumayyah juga tetap teguh beriman meski mendapat tekanan berat."
+          }
+        ]
+      }
+    ];
+
+    const BADGES = [
+      { id: "babak1", icon: "🌙", name: "Perintis Dakwah" },
+      { id: "babak2", icon: "🤝", name: "Sahabat Sejati" },
+      { id: "babak3", icon: "🛡️", name: "Jiwa Yang Tabah" },
+      { id: "babak4", icon: "🔎", name: "Detektif Sejarah" },
+      { id: "teladan", icon: "👑", name: "Teladan Mulia (≥90)" }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    const LB_KEY = "ski_kelas4_detektif_sejarah_lb_v1";
+
+    let state = {
+      playerName: "",
+      playerClass: "",
+      avatar: AVATARS[0],
+      xp: 0,
+      hearts: 5,
+      maxHearts: 5,
+      streak: 0,
+      maxStreak: 0,
+      powerups: { fifty: 2, hint: 2, heal: 1 },
+      badges: new Set(),
+      completedStages: new Set(),
+      answersLog: {}, // key -> { order, title, userAnswerText, correctAnswerText, isCorrect, explanation }
+      soundEnabled: true,
+      activeStageId: 0,
+      activeQuestionIdx: 0,
+      questionStartTime: 0,
+      answeredCurrent: false,
+      lastScreen: "welcome",
+      // Matching state for Babak 2
+      matchLeftSelected: null,
+      matchedIds: new Set(),
+      matchMistakes: 0,
+      shuffledRightPairs: []
+    };
+
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        const now = audioCtx.currentTime;
+        const notes =
+          type === "correct"
+            ? [523.25, 659.25, 783.99]
+            : type === "wrong"
+            ? [293.66, 233.08]
+            : [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type === "wrong" ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(freq, now + i * 0.08);
+          gain.gain.setValueAtTime(0.08, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.18);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 0.2);
+        });
+      } catch (_) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizeText(str) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[-_]/g, " ")
+        .replace(/[.,!?]/g, "")
+        .replace(/\s+/g, " ");
+    }
+
+    function showScreen(id) {
+      ["screen-welcome", "screen-map", "screen-play", "screen-result", "screen-study", "screen-leaderboard"].forEach(
+        (sid) => {
+          document.getElementById(sid).classList.toggle("hidden", sid !== id);
+        }
+      );
+    }
+
+    function formatHearts(h, max) {
+      return "❤️".repeat(Math.max(0, h)) + "🤍".repeat(Math.max(0, max - h));
+    }
+
+    function renderLanternSvg(doneStages) {
+      const glow = doneStages >= 4 ? "#facc15" : doneStages >= 2 ? "#fbbf24" : doneStages >= 1 ? "#fde68a" : "#e5e7eb";
+      const ranks = [
+        "Lentera Redup (0/4 Babak)",
+        "Lentera Menyala (1/4 Babak)",
+        "Cahaya Penjelajah (2/4 Babak)",
+        "Cahaya Ketabahan (3/4 Babak)",
+        "Lentera Hikmah Sempurna (4/4 Babak)"
+      ];
+      return {
+        label: ranks[Math.min(4, doneStages)],
+        svg: `<svg viewBox="0 0 64 64" width="58" height="58">
+          <path d="M24 12h16l-3 6H27l-3-6z" fill="#0f6b4e"/>
+          <path d="M22 18h20l4 14-4 18H22l-4-18 4-14z" fill="${glow}" stroke="#094d38" stroke-width="2.5"/>
+          <path d="M32 24c3 4 4 7 2 11-1.5 2-4.5 2-6 0-2-4 1-7 4-11z" fill="#ea580c" opacity="${doneStages > 0 ? "0.9" : "0.2"}"/>
+          <rect x="20" y="50" width="24" height="5" rx="2" fill="#094d38"/>
+        </svg>`
+      };
+    }
+
+    function renderAvatars() {
+      const grid = document.getElementById("avatar-grid");
+      grid.innerHTML = "";
+      AVATARS.forEach((av) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "avatar-card" + (state.avatar.id === av.id ? " selected" : "");
+        btn.innerHTML = `<span class="avatar-emoji">${av.emoji}</span><span class="avatar-name">${av.name}</span><span class="avatar-role">${av.role}</span>`;
+        btn.addEventListener("click", () => {
+          state.avatar = av;
+          renderAvatars();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateHud() {
+      const doneStages = state.completedStages.size;
+      const lantern = renderLanternSvg(doneStages);
+      document.getElementById("lantern-svg-wrap").innerHTML = lantern.svg;
+      const cls = state.playerClass ? ` (${state.playerClass})` : "";
+      document.getElementById("hud-player").textContent = `${state.avatar.emoji} ${state.playerName}${cls}`;
+      document.getElementById("hud-rank").textContent = lantern.label;
+      document.getElementById("hud-progress-label").textContent = `Total tantangan selesai: ${Object.keys(state.answersLog).length} / 19`;
+
+      document.getElementById("hud-xp").textContent = `${state.xp} XP`;
+      document.getElementById("hud-hearts").textContent = formatHearts(state.hearts, state.maxHearts);
+      document.getElementById("hud-streak").textContent = `${state.streak}x 🔥`;
+      document.getElementById("hud-badges-count").textContent = `${state.badges.size} / ${BADGES.length}`;
+
+      const badgesRow = document.getElementById("badges-row");
+      badgesRow.innerHTML = "";
+      BADGES.forEach((b) => {
+        const chip = document.createElement("span");
+        chip.className = "badge-chip" + (state.badges.has(b.id) ? " earned" : "");
+        chip.textContent = `${b.icon} ${b.name}`;
+        badgesRow.appendChild(chip);
+      });
+    }
+
+    function renderMap() {
+      updateHud();
+      const grid = document.getElementById("stages-grid");
+      grid.innerHTML = "";
+
+      STAGES.forEach((stage, idx) => {
+        const isDone = state.completedStages.has(stage.id);
+        const isUnlocked = idx === 0 || state.completedStages.has(idx - 1) || isDone;
+
+        const card = document.createElement("div");
+        card.className = "stage-card " + (isDone ? "completed" : isUnlocked ? "unlocked" : "locked");
+        const statusLabel = isDone ? "Tuntas" : isUnlocked ? "Terbuka" : "Terkunci";
+
+        card.innerHTML = `
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+              <div style="font-size:1.85rem;">${stage.icon}</div>
+              <span class="stage-badge">${statusLabel}</span>
+            </div>
+            <h3 style="margin:8px 0 4px; font-size:1.06rem;">${stage.title}</h3>
+            <p style="margin:0; font-size:0.88rem; color:var(--muted);">${stage.subtitle}</p>
+          </div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button class="btn ${isDone ? "btn-soft" : "btn-primary"}" type="button" ${isUnlocked ? "" : "disabled"}>
+              ${isDone ? "Main Ulang" : isUnlocked ? "Mulai Babak" : "🔒 Terkunci"}
+            </button>
+          </div>
+        `;
+
+        const btn = card.querySelector("button");
+        if (isUnlocked) {
+          btn.addEventListener("click", () => startStage(stage.id));
+        }
+        grid.appendChild(card);
+      });
+
+      document.getElementById("btn-show-cert").classList.toggle("hidden", state.completedStages.size < STAGES.length);
+      state.lastScreen = "map";
+      showScreen("screen-map");
+    }
+
+    function startStage(stageId) {
+      state.activeStageId = stageId;
+      state.activeQuestionIdx = 0;
+      if (state.hearts <= 0) state.hearts = 3;
+      state.lastScreen = "play";
+      showScreen("screen-play");
+
+      const stage = STAGES[stageId];
+      if (stage.mode === "matching") {
+        initMatchingStage();
+      } else {
+        renderQuestionStep();
+      }
+    }
+
+    function updatePlayStatsBar(currentQuestion) {
+      document.getElementById("play-hearts").textContent = formatHearts(state.hearts, state.maxHearts);
+      document.getElementById("play-xp").textContent = `${state.xp} XP`;
+      document.getElementById("play-streak").textContent = `${state.streak}x 🔥`;
+      document.getElementById("pu-fifty-count").textContent = String(state.powerups.fifty);
+      document.getElementById("pu-hint-count").textContent = String(state.powerups.hint);
+      document.getElementById("pu-heal-count").textContent = String(state.powerups.heal);
+
+      const isMcq = currentQuestion && currentQuestion.type === "mcq";
+      document.getElementById("pu-fifty").disabled = state.answeredCurrent || !isMcq || state.powerups.fifty <= 0;
+      document.getElementById("pu-hint").disabled = state.answeredCurrent || !currentQuestion || state.powerups.hint <= 0;
+      document.getElementById("pu-heal").disabled = state.powerups.heal <= 0 || state.hearts >= state.maxHearts;
+    }
+
+    function renderQuestionStep() {
+      const stage = STAGES[state.activeStageId];
+      const q = stage.questions[state.activeQuestionIdx];
+      state.answeredCurrent = false;
+      state.questionStartTime = Date.now();
+
+      document.getElementById("standard-question-area").classList.remove("hidden");
+      document.getElementById("matching-area").classList.add("hidden");
+      document.getElementById("play-feedback").classList.add("hidden");
+      document.getElementById("play-hint-box").classList.add("hidden");
+
+      document.getElementById("play-stage-badge").textContent = `${stage.icon} ${stage.title}`;
+      const missionTag = q.missionLabel ? `${q.missionLabel} • ` : "";
+      document.getElementById("play-counter").textContent = `${missionTag}Soal ${state.activeQuestionIdx + 1} dari ${stage.questions.length}`;
+      document.getElementById("play-progress").style.width = `${(state.activeQuestionIdx / stage.questions.length) * 100}%`;
+      document.getElementById("play-question").textContent = q.question;
+
+      const optWrap = document.getElementById("play-options");
+      const fillArea = document.getElementById("play-fill-area");
+      optWrap.innerHTML = "";
+
+      if (q.type === "mcq") {
+        optWrap.classList.remove("hidden");
+        fillArea.classList.add("hidden");
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.dataset.index = String(idx);
+          btn.innerHTML = `<span class="option-letter">${LETTERS[idx]}</span><span>${escapeHtml(opt)}</span>`;
+          btn.addEventListener("click", () => handleMcq(idx));
+          optWrap.appendChild(btn);
+        });
+      } else {
+        optWrap.classList.add("hidden");
+        fillArea.classList.remove("hidden");
+        const input = document.getElementById("play-fill-input");
+        input.value = "";
+        input.disabled = false;
+        document.getElementById("btn-submit-fill").disabled = false;
+        document.getElementById("play-fill-error").classList.add("hidden");
+        input.focus();
+      }
+
+      updatePlayStatsBar(q);
+    }
+
+    function recordAnswerOutcome(isCorrect, userText, correctText, q) {
+      state.answeredCurrent = true;
+      const elapsedSec = (Date.now() - state.questionStartTime) / 1000;
+      let gainedXp = 0;
+      let extra = "";
+
+      if (isCorrect) {
+        state.streak += 1;
+        if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+        const baseXp = q.type === "fill" ? 30 : 20;
+        const speedBonus = elapsedSec <= 12 ? 5 : 0;
+        const streakBonus = Math.min((state.streak - 1) * 5, 20);
+        gainedXp = baseXp + speedBonus + streakBonus;
+        state.xp += gainedXp;
+
+        if (state.streak % 3 === 0) {
+          state.powerups.heal += 1;
+          extra = " | Bonus +1 Air Kesabaran!";
+        }
+        playTone("correct");
+      } else {
+        state.streak = 0;
+        state.hearts = Math.max(0, state.hearts - 1);
+        playTone("wrong");
+      }
+
+      state.answersLog[`q_${q.id}`] = {
+        order: q.id,
+        title: q.question,
+        userAnswerText: userText,
+        correctAnswerText: correctText,
+        isCorrect,
+        explanation: q.explanation
+      };
+
+      updatePlayStatsBar(q);
+
+      const feedback = document.getElementById("play-feedback");
+      feedback.className = "feedback-panel " + (isCorrect ? "correct" : "wrong");
+      document.getElementById("feedback-title").textContent = isCorrect
+        ? "🎉 Tepat Sekali, Detektif!"
+        : `💡 Belum Tepat. Jawaban benar: ${correctText}`;
+      document.getElementById("feedback-text").textContent = q.explanation;
+      document.getElementById("feedback-xp").textContent = isCorrect
+        ? `+${gainedXp} XP${extra}`
+        : "-1 Nyawa Kesabaran";
+      feedback.classList.remove("hidden");
+
+      const stage = STAGES[state.activeStageId];
+      document.getElementById("btn-next-step").textContent =
+        state.activeQuestionIdx === stage.questions.length - 1 ? "Selesaikan Babak 🏁" : "Lanjut ➡️";
+    }
+
+    function handleMcq(chosenIdx) {
+      if (state.answeredCurrent) return;
+      const stage = STAGES[state.activeStageId];
+      const q = stage.questions[state.activeQuestionIdx];
+      const isCorrect = chosenIdx === q.answer;
+
+      document.querySelectorAll("#play-options .option-btn").forEach((btn) => {
+        const idx = Number(btn.dataset.index);
+        btn.disabled = true;
+        if (idx === q.answer) btn.classList.add("is-correct");
+        if (idx === chosenIdx && !isCorrect) btn.classList.add("is-wrong");
+      });
+
+      recordAnswerOutcome(
+        isCorrect,
+        `${LETTERS[chosenIdx]}. ${q.options[chosenIdx]}`,
+        `${LETTERS[q.answer]}. ${q.options[q.answer]}`,
+        q
+      );
+    }
+
+    function handleFill() {
+      if (state.answeredCurrent) return;
+      const input = document.getElementById("play-fill-input");
+      const raw = input.value;
+      if (!raw.trim()) {
+        document.getElementById("play-fill-error").classList.remove("hidden");
+        return;
+      }
+      document.getElementById("play-fill-error").classList.add("hidden");
+      input.disabled = true;
+      document.getElementById("btn-submit-fill").disabled = true;
+
+      const stage = STAGES[state.activeStageId];
+      const q = stage.questions[state.activeQuestionIdx];
+      const norm = normalizeText(raw);
+      const isCorrect = q.accepted.some((ans) => norm === normalizeText(ans));
+
+      recordAnswerOutcome(isCorrect, raw.trim(), q.displayAnswer, q);
+    }
+
+    // Babak 2: Matching Cards
+    function initMatchingStage() {
+      const stage = STAGES[state.activeStageId];
+      state.matchLeftSelected = null;
+      state.matchedIds = new Set();
+      state.matchMistakes = 0;
+      state.answeredCurrent = false;
+      state.shuffledRightPairs = [...MATCH_PAIRS].sort(() => Math.random() - 0.5);
+
+      document.getElementById("standard-question-area").classList.add("hidden");
+      document.getElementById("matching-area").classList.remove("hidden");
+      document.getElementById("play-feedback").classList.add("hidden");
+      document.getElementById("play-hint-box").classList.add("hidden");
+
+      document.getElementById("play-stage-badge").textContent = `${stage.icon} ${stage.title}`;
+      document.getElementById("play-counter").textContent = "5 Pasangan Tokoh";
+      document.getElementById("play-progress").style.width = "0%";
+      document.getElementById("match-status").textContent = "Pilih salah satu nama sahabat di kiri, lalu klik bentuk ketabahannya di kanan.";
+
+      updatePlayStatsBar(null);
+      renderMatchingBoards();
+    }
+
+    function renderMatchingBoards() {
+      const leftWrap = document.getElementById("match-left-list");
+      const rightWrap = document.getElementById("match-right-list");
+      leftWrap.innerHTML = "";
+      rightWrap.innerHTML = "";
+
+      MATCH_PAIRS.forEach((pair) => {
+        const isMatched = state.matchedIds.has(pair.id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className =
+          "match-card" +
+          (isMatched ? " matched" : state.matchLeftSelected === pair.id ? " selected" : "");
+        btn.disabled = isMatched;
+        btn.textContent = isMatched ? `✅ ${pair.sahabat}` : pair.sahabat;
+        btn.addEventListener("click", () => {
+          state.matchLeftSelected = pair.id;
+          renderMatchingBoards();
+        });
+        leftWrap.appendChild(btn);
+      });
+
+      state.shuffledRightPairs.forEach((pair) => {
+        const isMatched = state.matchedIds.has(pair.id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "match-card" + (isMatched ? " matched" : "");
+        btn.disabled = isMatched;
+        btn.textContent = pair.ketabahan;
+        btn.addEventListener("click", () => handleMatchAttempt(pair.id, btn));
+        rightWrap.appendChild(btn);
+      });
+    }
+
+    function handleMatchAttempt(rightId, rightBtn) {
+      if (!state.matchLeftSelected) {
+        document.getElementById("match-status").textContent = "⚠️ Pilih dulu nama sahabat di kolom kiri!";
+        return;
+      }
+
+      const leftPair = MATCH_PAIRS.find((p) => p.id === state.matchLeftSelected);
+      if (state.matchLeftSelected === rightId) {
+        state.matchedIds.add(rightId);
+        state.matchLeftSelected = null;
+        state.xp += 20;
+        state.streak += 1;
+        if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+        playTone("correct");
+
+        state.answersLog[`match_${rightId}`] = {
+          order: 100 + Number(rightId.replace("m", "")),
+          title: `Ketabahan Sahabat: ${leftPair.sahabat}`,
+          userAnswerText: leftPair.ketabahan,
+          correctAnswerText: leftPair.ketabahan,
+          isCorrect: true,
+          explanation: `${leftPair.sahabat}: ${leftPair.ketabahan}`
+        };
+
+        document.getElementById("play-progress").style.width = `${(state.matchedIds.size / MATCH_PAIRS.length) * 100}%`;
+        document.getElementById("match-status").textContent = `✨ Cocok! ${leftPair.sahabat} berhasil dicocokkan.`;
+        updatePlayStatsBar(null);
+        renderMatchingBoards();
+
+        if (state.matchedIds.size === MATCH_PAIRS.length) {
+          const feedback = document.getElementById("play-feedback");
+          feedback.className = "feedback-panel correct";
+          document.getElementById("feedback-title").textContent = "🎉 Semua 5 Sahabat Berhasil Dicocokkan!";
+          document.getElementById("feedback-text").textContent =
+            "Hebat! Kamu telah mengenal ketabahan Khadijah, Abu Bakar, Keluarga Sumayyah, Arqam bin Abil Arqam, dan Bilal bin Rabbah.";
+          document.getElementById("feedback-xp").textContent = `Total kesalahan mencocokkan: ${state.matchMistakes}`;
+          document.getElementById("btn-next-step").textContent = "Selesaikan Babak 2 🏁";
+          feedback.classList.remove("hidden");
+          playTone("badge");
+        }
+      } else {
+        state.matchMistakes += 1;
+        state.streak = 0;
+        state.hearts = Math.max(0, state.hearts - 1);
+        playTone("wrong");
+        rightBtn.classList.add("wrong-flash");
+        document.getElementById("match-status").textContent = "❌ Pasangan belum tepat. Coba periksa kembali kisah sahabatnya!";
+        updatePlayStatsBar(null);
+        setTimeout(() => rightBtn.classList.remove("wrong-flash"), 450);
+      }
+    }
+
+    function saveLeaderboard(scorePct) {
+      try {
+        const raw = localStorage.getItem(LB_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        list.push({
+          name: state.playerName,
+          cls: state.playerClass || "-",
+          avatar: state.avatar.emoji,
+          score: scorePct,
+          xp: state.xp,
+          date: new Date().toLocaleDateString("id-ID")
+        });
+        list.sort((a, b) => b.xp - a.xp || b.score - a.score);
+        localStorage.setItem(LB_KEY, JSON.stringify(list.slice(0, 15)));
+      } catch (_) {}
+    }
+
+    function showCertificateScreen() {
+      const entries = Object.values(state.answersLog);
+      const total = Math.max(1, entries.length);
+      const correct = entries.filter((e) => e.isCorrect).length;
+      const scorePct = Math.round((correct / total) * 100);
+
+      if (scorePct >= 90) {
+        state.badges.add("teladan");
+      }
+      saveLeaderboard(scorePct);
+      playTone("badge");
+
+      const cls = state.playerClass ? ` — ${state.playerClass}` : "";
+      document.getElementById("cert-name").textContent = `${state.avatar.emoji} ${state.playerName}${cls}`;
+      document.getElementById("cert-role").textContent = `Gelar: ${state.avatar.name} (${state.avatar.role})`;
+      document.getElementById("cert-score").textContent = String(scorePct);
+      document.getElementById("cert-stats").textContent = `Benar ${correct} dari ${total} tantangan • Total ${state.xp} XP • Streak Terbaik ${state.maxStreak}x`;
+
+      const certBadges = document.getElementById("cert-badges");
+      certBadges.innerHTML = "";
+      BADGES.forEach((b) => {
+        const chip = document.createElement("span");
+        chip.className = "badge-chip" + (state.badges.has(b.id) ? " earned" : "");
+        chip.textContent = `${b.icon} ${b.name}`;
+        certBadges.appendChild(chip);
+      });
+
+      const reviewList = document.getElementById("result-review-list");
+      reviewList.innerHTML = "";
+      entries
+        .sort((a, b) => a.order - b.order)
+        .forEach((entry, idx) => {
+          const item = document.createElement("div");
+          item.className = `review-item ${entry.isCorrect ? "correct" : "wrong"}`;
+          item.innerHTML = `
+            <div style="font-weight:700; margin-bottom:4px;">${idx + 1}. ${escapeHtml(entry.title)}</div>
+            <div style="font-size:0.9rem;">
+              Jawabanmu: <strong>${escapeHtml(entry.userAnswerText)}</strong> | Kunci: <strong>${escapeHtml(entry.correctAnswerText)}</strong>
+            </div>
+            <div style="font-size:0.88rem; color:var(--muted); margin-top:6px;">Pembahasan: ${escapeHtml(entry.explanation)}</div>
+          `;
+          reviewList.appendChild(item);
+        });
+
+      state.lastScreen = "result";
+      showScreen("screen-result");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderLeaderboard() {
+      const container = document.getElementById("leaderboard-body");
+      let list = [];
+      try {
+        const raw = localStorage.getItem(LB_KEY);
+        list = raw ? JSON.parse(raw) : [];
+      } catch (_) {}
+
+      if (list.length === 0) {
+        container.innerHTML = `<p style="color:var(--muted);">Belum ada catatan detektif. Selesaikan seluruh 4 babak untuk masuk ke papan peringkat!</p>`;
+        return;
+      }
+
+      const rows = list
+        .map(
+          (row, idx) => `
+          <tr>
+            <td><strong>#${idx + 1}</strong></td>
+            <td>${row.avatar} ${escapeHtml(row.name)}</td>
+            <td>${escapeHtml(row.cls)}</td>
+            <td><strong>${row.score}</strong></td>
+            <td>${row.xp} XP</td>
+            <td>${escapeHtml(row.date)}</td>
+          </tr>
+        `
+        )
+        .join("");
+
+      container.innerHTML = `
+        <table class="lb-table">
+          <thead>
+            <tr>
+              <th>Peringkat</th>
+              <th>Detektif</th>
+              <th>Kelas</th>
+              <th>Nilai</th>
+              <th>XP</th>
+              <th>Tanggal</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    // Event Listeners
+    document.getElementById("btn-sound").addEventListener("click", (e) => {
+      state.soundEnabled = !state.soundEnabled;
+      e.currentTarget.textContent = state.soundEnabled ? "🔊 Suara: Aktif" : "🔇 Suara: Mati";
+    });
+
+    document.getElementById("btn-start").addEventListener("click", () => {
+      const name = document.getElementById("input-name").value.trim();
+      if (!name) {
+        document.getElementById("welcome-error").classList.remove("hidden");
+        return;
+      }
+      document.getElementById("welcome-error").classList.add("hidden");
+      state.playerName = name;
+      state.playerClass = document.getElementById("input-class").value.trim();
+      playTone("badge");
+      renderMap();
+    });
+
+    document.getElementById("btn-welcome-study").addEventListener("click", () => {
+      state.lastScreen = "welcome";
+      showScreen("screen-study");
+    });
+
+    document.getElementById("btn-open-study").addEventListener("click", () => {
+      showScreen("screen-study");
+    });
+
+    document.getElementById("btn-close-study").addEventListener("click", () => {
+      showScreen("screen-" + state.lastScreen);
+    });
+
+    document.getElementById("pu-fifty").addEventListener("click", () => {
+      const stage = STAGES[state.activeStageId];
+      const q = stage.questions[state.activeQuestionIdx];
+      if (!q || state.answeredCurrent || q.type !== "mcq" || state.powerups.fifty <= 0) return;
+
+      const wrong = [0, 1, 2, 3].filter((i) => i !== q.answer).sort(() => Math.random() - 0.5).slice(0, 2);
+      document.querySelectorAll("#play-options .option-btn").forEach((btn) => {
+        if (wrong.includes(Number(btn.dataset.index))) btn.classList.add("eliminated");
+      });
+      state.powerups.fifty -= 1;
+      updatePlayStatsBar(q);
+    });
+
+    document.getElementById("pu-hint").addEventListener("click", () => {
+      const stage = STAGES[state.activeStageId];
+      const q = stage.questions[state.activeQuestionIdx];
+      if (!q || state.answeredCurrent || state.powerups.hint <= 0) return;
+
+      const box = document.getElementById("play-hint-box");
+      box.textContent = `📜 Gulungan Petunjuk: ${q.hint}`;
+      box.classList.remove("hidden");
+      state.powerups.hint -= 1;
+      updatePlayStatsBar(q);
+    });
+
+    document.getElementById("pu-heal").addEventListener("click", () => {
+      if (state.powerups.heal <= 0 || state.hearts >= state.maxHearts) return;
+      state.hearts += 1;
+      state.powerups.heal -= 1;
+      const stage = STAGES[state.activeStageId];
+      const q = stage.mode === "questions" ? stage.questions[state.activeQuestionIdx] : null;
+      updatePlayStatsBar(q);
+      playTone("correct");
+    });
+
+    document.getElementById("btn-submit-fill").addEventListener("click", handleFill);
+    document.getElementById("play-fill-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleFill();
+    });
+
+    document.getElementById("btn-next-step").addEventListener("click", () => {
+      const stage = STAGES[state.activeStageId];
+      if (stage.mode === "questions" && state.activeQuestionIdx < stage.questions.length - 1) {
+        state.activeQuestionIdx += 1;
+        renderQuestionStep();
+      } else {
+        state.completedStages.add(stage.id);
+        if (stage.badgeId) state.badges.add(stage.badgeId);
+        if (state.hearts <= 0) state.hearts = 3;
+
+        if (state.completedStages.size === STAGES.length) {
+          showCertificateScreen();
+        } else {
+          playTone("badge");
+          renderMap();
+        }
+      }
+    });
+
+    document.getElementById("btn-back-map").addEventListener("click", renderMap);
+    document.getElementById("btn-show-cert").addEventListener("click", showCertificateScreen);
+    document.getElementById("btn-result-map").addEventListener("click", renderMap);
+    document.getElementById("btn-print").addEventListener("click", () => window.print());
+
+    document.getElementById("btn-replay-all").addEventListener("click", () => {
+      state.xp = 0;
+      state.hearts = 5;
+      state.streak = 0;
+      state.maxStreak = 0;
+      state.powerups = { fifty: 2, hint: 2, heal: 1 };
+      state.badges = new Set();
+      state.completedStages = new Set();
+      state.answersLog = {};
+      renderMap();
+    });
+
+    document.getElementById("btn-open-lb").addEventListener("click", () => {
+      renderLeaderboard();
+      showScreen("screen-leaderboard");
+    });
+
+    document.getElementById("btn-close-lb").addEventListener("click", () => {
+      showScreen("screen-" + state.lastScreen);
+    });
+
+    document.getElementById("btn-clear-lb").addEventListener("click", () => {
+      try {
+        localStorage.removeItem(LB_KEY);
+      } catch (_) {}
+      renderLeaderboard();
+    });
+
+    // Init
+    renderAvatars();
+  </script>
+</body>
+</html>
